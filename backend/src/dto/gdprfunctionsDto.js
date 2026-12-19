@@ -1,0 +1,119 @@
+function GdprProfile(user) {
+    return {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        display_name: user.display_name,
+        avatar_url: user.avatar_url,
+        bio: user.bio,
+        oauth_provider: user.oauth_provider,
+        two_fa_enabled: user.two_fa_enabled,
+        created_at: user.created_at
+    };
+}
+
+function GdprEvent(event) {
+    return {
+        id: event.id,
+        title: event.title,
+        category: event.category,
+        place: event.place,
+        needed_people: event.needed_people,
+        cover_image_url: event.cover_image_url,
+        description: event.description,
+        status: event.status,
+        starts_at: event.starts_at,
+        ends_at: event.ends_at,
+        created_at: event.created_at,
+    };
+}
+
+function GdprApplication(application) {
+    return {
+        id: application.id,
+        event_id: application.event_id,
+        status: application.status,
+        created_at: application.created_at,
+    };
+}
+
+function GdprMessage(message) {
+    return {
+        id: message.id,
+        room_id: message.room_id,
+        content: message.content,
+        created_at: message.created_at
+    };
+}
+
+function GdprRating(rating) {
+    return {
+        id: rating.id,
+        event_id: rating.event_id,
+        score: rating.score,
+        comment: rating.comment,
+        created_at: rating.created_at
+    };
+}
+
+function GdprFriend(friendship) {
+    return {
+        user_id: friendship.friend.id,
+        username: friendship.friend.username,
+        display_name: friendship.friend.display_name,
+        created_at: friendship.created_at
+    };
+}
+
+function GdprNotification(notification) {
+    return {
+        id: notification.id,
+        event_id: notification.event_id,
+        type: notification.type,
+        title: notification.event.title,
+        is_read: notification.is_read,
+        created_at: notification.created_at
+    };
+}
+
+// Assembles the full export file from the already loaded rows.
+function GdprExport(data) {
+    return {
+        exported_at: new Date().toISOString(),
+        profile: GdprProfile(data),
+        events: data.events.map(GdprEvent),
+        applications: data.applications.map(GdprApplication),
+        messages: data.messages.map(GdprMessage),
+        ratings: data.ratings.map(GdprRating),
+        friends: data.friendships.map(GdprFriend),
+        notifications: data.notifications.map(GdprNotification)
+    };
+}
+
+function GdprDeletedUserData(suffix, now) {
+    return {
+        username: 'deleted_' + suffix,
+        email: suffix + '@deleted.local',
+        display_name: 'Deleted User',
+        password_hash: null,
+        avatar_url: null,
+        bio: null,
+        oauth_provider: null,
+        oauth_id: null,
+        two_fa_secret: null,
+        two_fa_enabled: false,
+        deleted_at: now
+    };
+}
+
+export {
+    GdprProfile,
+    GdprEvent,
+    GdprApplication,
+    GdprMessage,
+    GdprRating,
+    GdprFriend,
+    GdprNotification,
+    GdprExport,
+    GdprDeletedUserData
+};
